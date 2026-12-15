@@ -9,7 +9,8 @@ import IconeWhatsapp from "./IconeWhatsapp";
 const whatsapp = whatsappLink(`Olá! Vim pelo site da ${site.nome} e quero falar sobre um projeto.`);
 
 const links = [
-  { href: "/#planos", label: "Planos" },
+  { href: "/#agentes-ia", label: "Agentes de IA" },
+  { href: "/#planos", label: "Serviços" },
   { href: "/#projetos", label: "Projetos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/#contato", label: "Contato" },
@@ -82,7 +83,7 @@ export default function Header({ claro = false }: { claro?: boolean }) {
         </a>
 
         <div className="flex items-center gap-8">
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
             {links.map((l) => (
               <a
                 key={l.href}
@@ -107,7 +108,7 @@ export default function Header({ claro = false }: { claro?: boolean }) {
           <button
             type="button"
             onClick={() => setAberto((v) => !v)}
-            className={`grid h-10 w-10 place-items-center rounded-full border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-claro md:hidden ${cor.botao}`}
+            className={`grid h-10 w-10 place-items-center rounded-full border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-claro lg:hidden ${cor.botao}`}
             aria-label={aberto ? "Fechar menu" : "Abrir menu"}
             aria-expanded={aberto}
             aria-controls="menu-mobile"
@@ -130,7 +131,7 @@ export default function Header({ claro = false }: { claro?: boolean }) {
       </div>
 
       {aberto && (
-        <nav id="menu-mobile" className="border-t border-creme/10 md:hidden" aria-label="Navegação mobile">
+        <nav id="menu-mobile" className="border-t border-creme/10 lg:hidden" aria-label="Navegação mobile">
           <ul className="wrap py-3">
             {links.map((l) => (
               <li key={l.href}>

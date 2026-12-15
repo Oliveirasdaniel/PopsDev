@@ -36,6 +36,10 @@ export async function POST(req: Request) {
   if (!dados) return NextResponse.json({ erro: "Requisição inválida." }, { status: 400 });
 
   const plano = dados.plano ? buscarPlano(dados.plano) : undefined;
+  // Conclui adesões já pagas, mas encerra novas contratações dos serviços retirados.
+  if (plano && ["agendamento", "delivery"].includes(plano.id) && !dados.adesaoId) {
+    return NextResponse.json({ erro: "Serviço encerrado para novas contratações." }, { status: 410 });
+  }
   if (!temCheckoutOnline(plano)) return NextResponse.json({ erro: "Plano indisponível para assinatura online." }, { status: 400 });
 
   const problema = problemaNosDados(dados);

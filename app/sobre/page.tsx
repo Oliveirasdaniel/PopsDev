@@ -16,7 +16,7 @@ const percurso = [
   {
     titulo: "Por que negócios locais",
     texto:
-      "Restaurante, barbearia e salão vivem do mesmo aperto: o cliente chega pelo Instagram, some no meio das mensagens e o horário fica vago. É um problema de ferramenta, não de esforço — e ferramenta é o que a Popsdev sabe fazer.",
+      "Quando os pedidos chegam pelo WhatsApp, uma dúvida simples pode interromper o trabalho de quem também precisa preparar propostas. Criamos agentes para cuidar dessas etapas junto com a equipe.",
   },
   {
     titulo: "Como trabalhamos",
@@ -25,11 +25,9 @@ const percurso = [
   },
 ];
 
-// Cada frase é verdade em outra parte do site: código próprio, delivery
-// sem comissão, planos mensais sem multa.
 const naoFazemos = [
   "Não entregamos template com o nome trocado.",
-  "Não cobramos comissão por pedido.",
+  "Não ativamos o agente antes de validar as respostas com você.",
   "Não prendemos você em contrato longo.",
   "Não prometemos primeiro lugar no Google.",
   "Não sumimos depois da entrega.",
@@ -52,7 +50,7 @@ export default function Sobre() {
               <p className="mt-8 max-w-[34ch] text-[1.2rem] leading-[1.5] text-verde-escuro/85 sm:text-[1.45rem]">
                 É o {site.autor}, desenvolvedor e fundador. Ele começou atendendo negócios do próprio círculo, viu o
                 mesmo problema se repetir em cada um e resolveu construir do jeito certo, em vez de empurrar template
-                pronto. Hoje a {site.nome} faz sites e sistemas para quem vive de agenda e de pedido.
+                pronto. Hoje a {site.nome} desenvolve agentes de IA para WhatsApp, sites e sistemas de CRM.
               </p>
             </div>
 

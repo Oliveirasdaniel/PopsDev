@@ -3,7 +3,8 @@ import { site, whatsappLink } from "@/lib/site";
 import { Logo } from "./Header";
 
 const links = [
-  { href: "/#planos", label: "Planos" },
+  { href: "/#agentes-ia", label: "Agentes de IA" },
+  { href: "/#planos", label: "Serviços" },
   { href: "/#projetos", label: "Projetos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/#contato", label: "Contato" },

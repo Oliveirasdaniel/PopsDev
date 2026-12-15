@@ -3,12 +3,12 @@
 // ============================================================
 
 export const site = {
-  nome: "Popsdev",
+  nome: "PopsDev",
   autor: "Daniel Oliveira",
   cargo: "Desenvolvedor e fundador",
-  tagline: "Sites que agendam, vendem e entregam — sem depender de rede social.",
+  tagline: "Agentes de IA para o WhatsApp da sua empresa",
   descricao:
-    "Sites, agendamento online, delivery próprio e ferramentas sob medida para restaurantes, barbearias, salões de beleza e todo negócio que vive de agenda e de pedido.",
+    "A PopsDev desenvolve agentes de IA para atender clientes e preparar orçamentos pelo WhatsApp. Também criamos sites e sistemas de CRM sob medida.",
 
   // Formato internacional, só dígitos: 55 + DDD + número
   whatsapp: "5521971552321",

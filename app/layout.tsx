@@ -22,19 +22,16 @@ const sans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.nome} — Sites e sistemas para agendamento e delivery`,
+    default: `${site.nome} — ${site.tagline}`,
     template: `%s · ${site.nome}`,
   },
   description: site.descricao,
   keywords: [
     "criação de sites",
     "landing page",
-    "site para restaurante",
-    "site para barbearia",
-    "site para salão de beleza",
-    "sistema de agendamento",
-    "cardápio digital",
-    "delivery pelo WhatsApp",
+    "agentes de IA para WhatsApp",
+    "automação de orçamentos",
+    "CRM sob medida",
   ],
   authors: [{ name: site.autor }],
   openGraph: {

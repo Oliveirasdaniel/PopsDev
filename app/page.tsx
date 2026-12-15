@@ -1,4 +1,3 @@
-import BotaoFlutuante from "@/components/BotaoFlutuante";
 import Contato from "@/components/Contato";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -34,7 +33,6 @@ export default function Home() {
         <Contato />
       </main>
       <Footer />
-      <BotaoFlutuante />
     </>
   );
 }
