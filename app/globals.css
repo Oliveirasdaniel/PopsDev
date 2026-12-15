@@ -131,50 +131,47 @@ body {
 }
 
 .capa {
+  min-height: 94svh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
   background: #1c2e25;
   color: #f2e9d8;
-  overflow: hidden;
 }
-.abertura, .editorial {
-  display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  align-items: center;
-  gap: 6%;
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0b1c16a8, transparent 32%),
+              linear-gradient(70deg, #0a1c15ed, #10271cbf 52%, #14291c24 82%);
 }
 .abertura {
-  padding-block: clamp(8rem, 11vw, 11rem) clamp(4rem, 7vw, 8rem);
-  isolation: isolate;
-}
-.abertura h1 {
-  font: 700 clamp(3.6rem, 6.35vw, 5.55rem)/.99 var(--font-display), sans-serif;
-  letter-spacing: -.054em;
+  position: relative;
+  z-index: 1;
+  padding-block: 9rem clamp(4rem, 10vh, 8rem);
 }
 .abertura h1 span { color: #c9dcb5; }
 .resumo {
-  margin: 1.65rem 0 2rem;
-  max-width: 42ch;
-  color: #e3e4d7;
-  font-size: clamp(1.1rem, 1.5vw, 1.28rem);
+  margin: 1.6rem 0 2rem;
+  max-width: 43ch;
+  font-size: clamp(1.1rem, 1.48vw, 1.3rem);
   line-height: 1.5;
 }
+.abertura a span { font-size: 1.4rem; }
+.editorial {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 6%;
+}
+.editorial.exemplo { align-items: center; }
 .conversa {
   position: relative;
   width: min(100%, 28rem);
   justify-self: center;
-  background: #f2e9d8;
+  background: #e6dfce;
   color: #1c2e25;
   border-radius: 1.6rem;
-  box-shadow: 0 24px 64px #07180c55;
-}
-.conversa::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -35% -55%;
-  background: repeating-radial-gradient(ellipse closest-side, transparent 0 31px, #c9dcb523 32px, transparent 33px);
-  transform: rotate(-35deg);
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse closest-side, black 60%, transparent 100%);
+  box-shadow: 0 16px 46px #1c2e2524;
 }
 .atendente, .valor, .quantidades {
   display: flex;
@@ -242,12 +239,13 @@ body {
 .linha p {font-size:1.1rem; margin-top:.6rem; opacity:.9;}
 .linha a:hover {text-decoration:underline;}
 @media(max-width: 900px) {
-  .abertura, .editorial {grid-template-columns:1fr; gap:2.25rem; max-width: 38rem;}
-  .abertura {padding-block:6.5rem 3rem;}
-  .abertura h1 {font-size:clamp(2.7rem, 12vw, 4.65rem);}
+  .editorial {grid-template-columns:1fr; gap:2.25rem; max-width: 38rem;}
+  .capa img { object-position: 61% center; }
+  .capa::after { background: linear-gradient(#0b1c16ab, #0b1c1633 20%, #0b1c16db 70%, #0b1c16ed); }
+  .abertura {padding-block: 11rem 3.5rem;}
+  .abertura h1 {font-size:clamp(2.35rem, 12.3vw, 5.6rem);}
   .resumo {margin:1rem 0 1.35rem;}
   .conversa {width:100%;}
-  .conversa::before {inset:-15% -40%;}
 }
 @media(max-width: 480px) {
   .mensagens {padding:1rem .75rem; font-size:.91rem;}
