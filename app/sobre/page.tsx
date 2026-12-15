@@ -16,7 +16,7 @@ const percurso = [
   {
     titulo: "Por que negócios locais",
     texto:
-      "Quando os pedidos chegam pelo WhatsApp, uma dúvida simples pode interromper o trabalho de quem também precisa preparar propostas. Criamos agentes para cuidar dessas etapas junto com a equipe.",
+      "Responder às mesmas perguntas, atualizar planilhas e acompanhar propostas ocupa boa parte do dia de uma equipe pequena. Começamos ouvindo quem faz esse trabalho para entender o que vale a pena automatizar.",
   },
   {
     titulo: "Como trabalhamos",
@@ -50,7 +50,7 @@ export default function Sobre() {
               <p className="mt-8 max-w-[34ch] text-[1.2rem] leading-[1.5] text-verde-escuro/85 sm:text-[1.45rem]">
                 É o {site.autor}, desenvolvedor e fundador. Ele começou atendendo negócios do próprio círculo, viu o
                 mesmo problema se repetir em cada um e resolveu construir do jeito certo, em vez de empurrar template
-                pronto. Hoje a {site.nome} desenvolve agentes de IA para WhatsApp, sites e sistemas de CRM.
+                pronto. Hoje a {site.nome} desenvolve agentes de IA para empresas, sites e sistemas de CRM.
               </p>
             </div>
 

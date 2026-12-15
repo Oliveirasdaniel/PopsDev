@@ -10,54 +10,103 @@ import IconeWhatsapp from "./IconeWhatsapp";
 
 const unitario = 1850;
 
+const exemplos = {
+  Atendimento: {
+    pedido: "Oi! Meu pedido já saiu para entrega?",
+    resposta: "Oi, Ana! O pedido 482 saiu às 9h. A previsão de entrega é até as 15h de hoje.",
+    registro: "O agente consultou o status do pedido na loja e respondeu pelo WhatsApp.",
+  },
+  Vendas: {
+    pedido: "Você consegue me lembrar de falar com a Marina amanhã? Ela quer fechar a proposta.",
+    resposta: "Agendei um lembrete para amanhã às 9h e anexei a proposta ao contato da Marina.",
+    registro: "O agente registrou a próxima ação no CRM e atualizou o histórico da negociação.",
+  },
+  Financeiro: {
+    pedido: "Quais pagamentos ainda precisam de conferência?",
+    resposta:
+      "Dois pagamentos estão sem identificação. Separei os comprovantes e a lista de cobranças em aberto para você conferir.",
+    registro: "O agente comparou os lançamentos da planilha e organizou as pendências para revisão.",
+  },
+};
+
+type Cenario = keyof typeof exemplos | "Orçamento";
+const cenarios: Cenario[] = ["Atendimento", "Vendas", "Financeiro", "Orçamento"];
+
 function Demonstracao() {
+  const [cenario, selecionar] = useState<Cenario>("Atendimento");
+  const exemplo = cenario === "Orçamento" ? null : exemplos[cenario];
   const [quantidade, definirQuantidade] = useState(50);
   const total = reais(quantidade * unitario);
 
   return (
-    <section aria-label="Simulação de orçamento pelo WhatsApp" id="conversa" className="conversa">
+    <section aria-label="Simulação de agentes de IA" id="conversa" className="conversa">
       <div className="atendente">
         <Image src={emblema} width={36} height={36} alt="" />
         <strong>Agente PopsDev</strong>
         <span>Simulação</span>
       </div>
-      <div className="mensagens">
-        <p className="cliente">
-          Boa noite! Vocês fazem ecobags com a logo da empresa? Queria um orçamento. <small>22:14</small>
-        </p>
-        <p className="agente">
-          Boa noite! Fazemos sim, com impressão em uma cor. Quantas você precisa? <small>22:14</small>
-        </p>
-        <div role="group" aria-label="Escolha a quantidade de ecobags" className="quantidades">
-          {[25, 50, 100].map((numero) => (
-            <button
-              type="button"
-              key={numero}
-              aria-pressed={numero === quantidade}
-              onClick={() => definirQuantidade(numero)}
-            >
-              {numero} un.
-            </button>
-          ))}
-        </div>
-        <div className="agente proposta" aria-live="polite" aria-atomic="true">
-          <p>Aqui está o orçamento para {quantidade} ecobags.</p>
-          <div className="valor">
-            <span>
-              {quantidade} × {reais(unitario)}
-            </span>
-            <strong>{total}</strong>
-          </div>
-          <details>
-            <summary>Ver orçamento</summary>
-            <p>
-              Ecobag de algodão, 35 × 40 cm. Estampa em uma face. Retirada na loja em 7 dias úteis após
-              aprovação da arte.
-            </p>
-          </details>
-        </div>
+      <div role="group" aria-label="Escolha uma simulação" className="grid grid-cols-2 gap-2 px-4 pt-4">
+        {cenarios.map((nome) => (
+          <button
+            key={nome}
+            type="button"
+            aria-pressed={cenario === nome}
+            onClick={() => selecionar(nome)}
+            className="min-h-11 rounded-lg border border-verde/40 text-sm font-semibold hover:border-verde aria-pressed:bg-verde aria-pressed:text-creme"
+          >
+            {nome}
+          </button>
+        ))}
       </div>
-      <p className="legenda">Escolha uma quantidade para testar. Valores fictícios.</p>
+      {exemplo ? (
+        <div aria-live="polite">
+          <div className="mensagens">
+            <p className="cliente">{exemplo.pedido}</p>
+            <p className="agente">{exemplo.resposta}</p>
+          </div>
+          <p className="legenda">{exemplo.registro}</p>
+        </div>
+      ) : (
+        <>
+          <div className="mensagens">
+            <p className="cliente">
+              Boa noite! Vocês fazem ecobags com a logo da empresa? Queria um orçamento. <small>22:14</small>
+            </p>
+            <p className="agente">
+              Boa noite! Fazemos sim, com impressão em uma cor. Quantas você precisa? <small>22:14</small>
+            </p>
+            <div role="group" aria-label="Escolha a quantidade de ecobags" className="quantidades">
+              {[25, 50, 100].map((numero) => (
+                <button
+                  type="button"
+                  key={numero}
+                  aria-pressed={numero === quantidade}
+                  onClick={() => definirQuantidade(numero)}
+                >
+                  {numero} un.
+                </button>
+              ))}
+            </div>
+            <div className="agente proposta" aria-live="polite" aria-atomic="true">
+              <p>Aqui está o orçamento para {quantidade} ecobags.</p>
+              <div className="valor">
+                <span>
+                  {quantidade} × {reais(unitario)}
+                </span>
+                <strong>{total}</strong>
+              </div>
+              <details>
+                <summary>Ver orçamento</summary>
+                <p>
+                  Ecobag de algodão, 35 × 40 cm. Estampa em uma face. Retirada na loja em 7 dias úteis após
+                  aprovação da arte.
+                </p>
+              </details>
+            </div>
+          </div>
+          <p className="legenda">Escolha uma quantidade para testar. Valores fictícios.</p>
+        </>
+      )}
     </section>
   );
 }
@@ -77,33 +126,33 @@ export default function Hero() {
         />
         <div className="wrap abertura">
           <h1 className="titulo-hero">
-            Um orçamento <br />
-            <span>às 22h14.</span>
+            Um time que <br />
+            <span>nunca dorme.</span>
           </h1>
           <p className="resumo">
-            Mesmo depois do expediente, seu cliente pode receber uma proposta pelo WhatsApp. Criamos
-            agentes de IA que usam a sua tabela de preços.
+            Criamos agentes de IA para atender seus clientes, acompanhar vendas e organizar a rotina da sua
+            empresa, 24 horas por dia.
           </p>
-          <a className="btn-creme" href="#conversa">
-            Ver a conversa <span aria-hidden="true">↓</span>
+          <a className="btn-creme" href="#agentes-ia">
+            Ver exemplos <span aria-hidden="true">↓</span>
           </a>
         </div>
       </section>
       <section id="agentes-ia" className="wrap secao editorial exemplo">
         <div>
-          <h2 className="titulo-secao">E quanto fica se eu pedir o dobro?</h2>
+          <h2 className="titulo-secao">O que toma tempo da sua equipe?</h2>
           <p className="lead mt-6">
-            Mude a quantidade na conversa e veja o orçamento ser recalculado. Aqui, uma gráfica cobra R$ 18,50
-            por ecobag, já com a impressão.
+            Pode ser consultar um pedido, lembrar de retomar uma venda ou conferir uma planilha. Escolha uma das
+            simulações para ver como um agente pode ajudar.
           </p>
           <p className="lead mt-4">
-            O agente também pode enviar a proposta em PDF. Se o cliente pedir um desconto fora das regras que
-            você definiu, a conversa passa para a sua equipe.
+            A gente conecta o agente às ferramentas que você usa e combina com você quais tarefas ele pode
+            executar e quais precisam de aprovação.
           </p>
           <a
             className="link-verde mt-7 inline-flex items-center gap-2"
             href={whatsappLink(
-              "Olá, PopsDev! Vi a conversa das ecobags e queria saber como o agente funcionaria na minha empresa.",
+              "Olá, PopsDev! Quero entender quais tarefas da minha empresa posso automatizar com agentes de IA.",
             )}
             target="_blank"
             rel="noopener noreferrer"

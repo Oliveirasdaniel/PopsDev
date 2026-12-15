@@ -6,9 +6,9 @@ export const site = {
   nome: "PopsDev",
   autor: "Daniel Oliveira",
   cargo: "Desenvolvedor e fundador",
-  tagline: "Agentes de IA para o WhatsApp da sua empresa",
+  tagline: "Agentes de IA para sua empresa",
   descricao:
-    "A PopsDev desenvolve agentes de IA para atender clientes e preparar orçamentos pelo WhatsApp. Também criamos sites e sistemas de CRM sob medida.",
+    "A PopsDev desenvolve agentes de IA para atendimento, vendas e automação de rotinas administrativas e financeiras. Também criamos sites e sistemas de CRM sob medida.",
 
   // Formato internacional, só dígitos: 55 + DDD + número
   whatsapp: "5521971552321",
