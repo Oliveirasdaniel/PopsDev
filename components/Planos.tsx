@@ -5,12 +5,12 @@ import { buscarPlano, reais } from "@/lib/planos";
 import { whatsappLink } from "@/lib/site";
 
 const clinica = [
-  { nome: "Essencial", valor: 297, limite: 1000, foco: "Organizar a recepção",
+  { nome: "Essencial", valor: 297, lembretes: 0, limite: 1000, foco: "Organizar a recepção",
     itens: ["Respostas a dúvidas administrativas no WhatsApp", "Cadastro de contatos no CRM", "Transferência para a recepção"] },
-  { nome: "Profissional", valor: 497, limite: 3000, foco: "Cuidar da agenda",
+  { nome: "Profissional", valor: 497, lembretes: 500, limite: 3000, foco: "Cuidar da agenda",
     itens: ["Tudo do Essencial", "Agendamento e remarcação em uma agenda", "Confirmações e lembretes de consulta"] },
-  { nome: "Premium", valor: 897, limite: 6000, foco: "Atender por texto e voz",
-    itens: ["Tudo do Profissional, com até três agendas", "100 minutos de agente de voz por mês (piloto sob validação técnica)", "Retomada de contatos com autorização"] },
+  { nome: "Premium", valor: 897, lembretes: 1000, limite: 6000, foco: "Atender por texto e voz",
+    itens: ["Tudo do Profissional, com até três agendas", "100 minutos de agente de voz por mês (piloto sob validação técnica)", "Até 100 mensagens de retomada por mês, com autorização"] },
 ];
 
 function PlanosClinica() {
@@ -19,12 +19,12 @@ function PlanosClinica() {
   const [volume, definir] = useState(2000);
   const numero = (n: number) => n.toLocaleString("pt-BR");
   const excede = volume > atual.limite;
-  const mensagem = `Olá, PopsDev! Quero uma demonstração do plano ${atual.nome} para minha clínica. Estimo ${numero(volume)} respostas de IA por mês.${excede ? " Preciso de uma proposta para volume adicional." : ""}`;
+  const mensagem = `Olá, PopsDev! Quero uma demonstração do plano ${atual.nome} para minha clínica. Estimo ${numero(volume)} respostas no WhatsApp por mês.${excede ? " Preciso de uma proposta para volume adicional." : ""}`;
   return (
     <section id="clinicas" aria-labelledby="titulo-clinicas" className="bg-verde-claro">
       <div className="wrap py-16 sm:py-24">
         <h2 id="titulo-clinicas" className="titulo-secao max-w-4xl">Planos de IA para clínicas</h2>
-        <p className="mt-5 max-w-2xl text-lg">Escolha o que sua recepção precisa e confira o valor do primeiro mês.</p>
+        <p className="mt-5 max-w-2xl text-lg">A PopsDev configura o atendimento e acompanha o consumo. IA e WhatsApp já estão incluídos na mensalidade, dentro dos limites do plano.</p>
         <div className="mt-9 grid gap-3 md:grid-cols-3">
           {clinica.map((p, i) => (
             <button key={p.nome} type="button" aria-pressed={i === indice} onClick={() => escolher(i)}
@@ -34,7 +34,8 @@ function PlanosClinica() {
               </span>
               <span className="mt-1 block">{p.foco}</span>
               <span className="mt-4 block"><strong className="font-display text-4xl tracking-tight">{reais(p.valor * 100)}</strong> /mês</span>
-              <span className="mt-2 block text-sm">Até {numero(p.limite)} respostas de IA/mês</span>
+              <span className="mt-2 block text-sm">Até {numero(p.limite)} respostas no WhatsApp/mês</span>
+              <span className="mt-1 block text-sm">{p.lembretes ? `+ ${numero(p.lembretes)} lembretes ou confirmações/mês` : "Sem lembretes automáticos"}</span>
             </button>
           ))}
         </div>
@@ -42,9 +43,9 @@ function PlanosClinica() {
           <div>
             <h3 className="font-display text-2xl font-bold">O que inclui o {atual.nome}</h3>
             <ul className="my-5 space-y-3">{atual.itens.map(item => <li className="flex gap-3" key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
-            <label htmlFor="volume-ia" className="flex flex-wrap justify-between gap-1 border-t border-verde/20 pt-5">Respostas de IA por mês <strong>{numero(volume)}</strong></label>
+            <label htmlFor="volume-ia" className="flex flex-wrap justify-between gap-1 border-t border-verde/20 pt-5">Respostas por mês <strong>{numero(volume)}</strong></label>
             <input id="volume-ia" className="mt-2 h-7 w-full cursor-pointer accent-verde" type="range" min={100} max={7000} step={100} value={volume} onChange={e => definir(Number(e.target.value))} />
-            <p className="text-sm" role="status">{excede ? "Acima do limite. Solicite uma proposta para esse volume." : "Volume dentro do plano. Cada mensagem enviada pela IA no WhatsApp conta como uma resposta."}</p>
+            <p className="text-sm" role="status">{excede ? "Acima do limite. Solicite uma proposta para esse volume." : "Volume dentro do plano. Cada mensagem de atendimento enviada pela equipe ou pela IA conta como uma resposta."}</p>
           </div>
           <div aria-live="polite">
             <dl className="space-y-3">
@@ -52,7 +53,7 @@ function PlanosClinica() {
                 <div key={nome} className="flex flex-wrap justify-between gap-2 last:border-t last:border-verde/20 last:pt-4 last:text-xl last:font-bold"><dt>{nome}</dt><dd>{reais(Number(valor)*100)}</dd></div>
               ))}
             </dl>
-            <p className="mt-4 text-sm leading-relaxed">Valores para um número, dentro da franquia. Tarifas da Meta, linha e telefonia à parte. Integrações sujeitas a análise. Volume extra só com orçamento aprovado.</p>
+            <p className="mt-4 text-sm leading-relaxed">Um número da clínica, para atendimento no Brasil. A clínica autoriza a conexão com a Meta. Linha e tarifas de chamadas à parte. Integrações sujeitas a análise. Excedentes e campanhas só com aprovação prévia.</p>
             <a className="mt-6 flex justify-between gap-2 rounded-full bg-verde px-6 py-4 font-semibold text-creme hover:bg-verde-escuro" href={whatsappLink(mensagem)}>{excede ? "Cotar volume extra" : "Pedir demonstração"} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
