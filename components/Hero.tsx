@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import escritorio from "@/public/hero/escritorio.jpg";
+import { useEffect, useRef, useState } from "react";
 import emblema from "@/public/logo/emblema.png";
 import { reais } from "@/lib/planos";
 import { whatsappLink } from "@/lib/site";
@@ -111,19 +110,54 @@ function Demonstracao() {
   );
 }
 
+function FundoPopsDev() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [rodando, setRodando] = useState(false);
+  const [falhou, setFalhou] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const el = ref.current;
+    if (!el) return;
+    const reduzir = () => { if (media.matches) el.pause(); };
+    const rede = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!media.matches && !rede?.saveData) void el.play().catch(() => {});
+    media.addEventListener("change", reduzir);
+    return () => media.removeEventListener("change", reduzir);
+  }, []);
+  return (
+    <>
+      <picture aria-hidden="true">
+        <source media="(orientation: portrait)" srcSet="/hero/PopsDev-Hero-mobile.webp" />
+        <Image src="/hero/PopsDev-Hero-desktop.webp" alt="" unoptimized priority fill
+          style={{objectFit:"cover",objectPosition:"center"}} />
+      </picture>
+      <video ref={ref} muted playsInline loop preload="none" aria-hidden="true"
+        style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",pointerEvents:"none"}}
+        onPlaying={() => { setFalhou(false); setRodando(true); }} onPause={() => setRodando(false)}
+        onError={(event) => { if (event.currentTarget.error) setFalhou(true); }} hidden={falhou}>
+        <source media="(orientation: portrait)" src="/hero/PopsDev-Hero-mobile.mp4" type="video/mp4" />
+        <source src="/hero/PopsDev-Hero-desktop.mp4" type="video/mp4" />
+      </video>
+      {!falhou && <button type="button"
+        aria-label={rodando ? "Pausar vídeo de fundo" : "Reproduzir vídeo de fundo"}
+        onClick={() => {
+          const el = ref.current;
+          if (!el) return;
+          if (el.paused) void el.play().catch(() => setFalhou(true));
+          else el.pause();
+        }}
+        style={{position:"absolute",right:18,bottom:18,zIndex:2,width:44,height:44,border:"1px solid #ffffff73",borderRadius:"50%",color:"#fff",background:"#10271cc2",fontSize:16}}>
+        <span aria-hidden="true" style={rodando ? {display:"block",margin:"auto",width:12,height:16,borderInline:"4px solid white"} : {display:"block",margin:"auto",width:0,height:0,borderTop:"8px solid transparent",borderBottom:"8px solid transparent",borderLeft:"13px solid white"}} />
+      </button>}
+    </>
+  );
+}
+
 export default function Hero() {
   return (
     <>
       <section id="topo" className="capa">
-        <Image
-          src={escritorio}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          placeholder="blur"
-          className="object-cover"
-        />
+        <FundoPopsDev />
         <div className="wrap abertura">
           <h1 className="titulo-hero">
             Um time que <br />
@@ -165,3 +199,4 @@ export default function Hero() {
     </>
   );
 }
+
